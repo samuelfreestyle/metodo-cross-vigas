@@ -1,4 +1,4 @@
-def calcular_hardy_cross(
+﻿def calcular_hardy_cross(
     num_tramos: int,
     num_iteraciones: int,
     tramos: list[dict],
@@ -111,7 +111,6 @@ def calcular_hardy_cross(
             for idx in idxs:
                 dist[idx] = -m_nudo * fd[idx]
 
-        # Transporte: desde extremo opuesto al extremo actual usando FT izq / FT der del tramo
         trans = [0.0] * num_ext
         for i in range(n):
             izq = 2 * i
