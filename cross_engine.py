@@ -31,8 +31,16 @@ def calcular_hardy_cross(
         k_calc = (E * I / L) if (L > 0 and E > 0 and I > 0) else 0.0
         k_izq_val = t.get("K izq.")
         k_der_val = t.get("K der.")
-        k_izq_act = float(k_izq_val) if (k_izq_val is not None and str(k_izq_val).strip() != "" and float(k_izq_val) != 0.0) else k_calc
-        k_der_act = float(k_der_val) if (k_der_val is not None and str(k_der_val).strip() != "" and float(k_der_val) != 0.0) else k_calc
+        k_izq_act = (
+            float(k_izq_val)
+            if (k_izq_val is not None and str(k_izq_val).strip() != "" and float(k_izq_val) != 0.0)
+            else k_calc
+        )
+        k_der_act = (
+            float(k_der_val)
+            if (k_der_val is not None and str(k_der_val).strip() != "" and float(k_der_val) != 0.0)
+            else k_calc
+        )
 
         fd_i = float(t.get("FD izq.", 0.0) or 0.0)
         fd_d = float(t.get("FD der.", 0.0) or 0.0)
@@ -122,12 +130,8 @@ def calcular_hardy_cross(
 
     equilibrio_nudos = []
     for k in range(n + 1):
-        if apoyos_activos[k] == "Empotrado":
-            residual = 0.0
-            suma_m = sum(acumulados[idx] for idx in extremos_en_nudo(k))
-        else:
-            suma_m = sum(acumulados[idx] for idx in extremos_en_nudo(k))
-            residual = abs(suma_m)
+        suma_m = sum(acumulados[idx] for idx in extremos_en_nudo(k))
+        residual = 0.0 if apoyos_activos[k] == "Empotrado" else abs(suma_m)
         equilibrio_nudos.append({
             "Nudo": nodos[k],
             "Σ M Final": round(suma_m, 4),
